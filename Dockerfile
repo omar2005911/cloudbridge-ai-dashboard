@@ -1,7 +1,7 @@
 FROM node:20-alpine AS web
 WORKDIR /web
 COPY frontend/package*.json ./
-RUN npm install
+RUN npm ci --fetch-retries=5 --fetch-timeout=300000
 COPY frontend/ ./
 RUN npm run build
 
